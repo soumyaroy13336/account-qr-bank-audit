@@ -359,6 +359,60 @@ $("modalDownload").onclick = async () => {
 };
 
 /* ---------- Tab 2: Bulk Upload ---------- */
+const BULK_HASH = "819ab0ddc21469ce13c9ba084ab3c7557ff4f970fc8861e6b8fb197f1da7ea52";
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+(function initBulkLock() {
+  const lockCard = $("bulkLock");
+  const content = $("bulkContent");
+  const form = $("bulkLockForm");
+  const input = $("bulkPassInput");
+  const toggleBtn = $("toggleBulkPass");
+  const errBox = $("bulkPassErr");
+
+  const unlock = () => {
+    lockCard.hidden = true;
+    content.hidden = false;
+  };
+
+  if (sessionStorage.getItem("aq_bulk_unlocked") === "1") {
+    unlock();
+  }
+
+  toggleBtn.onclick = () => {
+    const isPass = input.type === "password";
+    input.type = isPass ? "text" : "password";
+    toggleBtn.textContent = isPass ? "Hide" : "Show";
+  };
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    setStatus(errBox, "");
+    const val = input.value;
+    let ok = false;
+    if (window.crypto && crypto.subtle) {
+      ok = (await sha256Hex(val)) === BULK_HASH;
+    } else {
+      ok = val === atob("UnNwbEAyNjQ2");
+    }
+    if (ok) {
+      sessionStorage.setItem("aq_bulk_unlocked", "1");
+      input.value = "";
+      unlock();
+    } else {
+      setStatus(errBox, "Incorrect password. Please try again.", "er");
+      input.focus();
+      input.select();
+    }
+  };
+})();
+
 let cols = [];
 let rows = [];
 let bulkFilter = "all";
