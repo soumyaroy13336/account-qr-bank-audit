@@ -209,21 +209,20 @@ function renderHistory() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "history-chip";
-    btn.textContent = item.note ? `${item.note} (${item.ifsc})` : `${item.acc.slice(-4)} · ${item.ifsc}`;
+    btn.textContent = `${item.acc.slice(-4)} · ${item.ifsc}`;
     btn.title = `${item.acc} / ${item.ifsc}`;
     btn.onclick = () => {
       $("a").value = item.acc;
       $("i").value = item.ifsc;
-      $("n").value = item.note || "";
       updateSingle();
     };
     container.appendChild(btn);
   });
 }
 
-function pushHistory(acc, ifsc, note) {
+function pushHistory(acc, ifsc) {
   const list = loadHistory().filter((x) => !(x.acc === acc && x.ifsc === ifsc));
-  list.unshift({ acc, ifsc, note });
+  list.unshift({ acc, ifsc });
   localStorage.setItem("aq_history", JSON.stringify(list.slice(0, 6)));
   renderHistory();
 }
@@ -236,7 +235,6 @@ $("clearHistoryBtn").onclick = () => {
 function updateSingle() {
   const accVal = $("a").value;
   const ifscVal = $("i").value;
-  const noteVal = $("n").value.trim();
   const r = clean(accVal, ifscVal);
   const m1 = $("m1");
 
@@ -265,7 +263,7 @@ function updateSingle() {
   );
   $("lookupIfscBtn").hidden = false;
 
-  const uri = upiUri(r.acc, r.ifsc, noteVal || "Account Verify");
+  const uri = upiUri(r.acc, r.ifsc);
   const canvas = qrCanvas(uri, 10, 4);
   const cv = $("cv");
   cv.width = canvas.width;
@@ -273,26 +271,18 @@ function updateSingle() {
   cv.getContext("2d").drawImage(canvas, 0, 0);
 
   $("qrBankBadge").textContent = bankName;
-  if (noteVal) {
-    $("qrNoteLabel").textContent = noteVal;
-    $("qrNoteLabel").hidden = false;
-  } else {
-    $("qrNoteLabel").hidden = true;
-  }
-  $("up").textContent = uri;
   $("qrEmpty").hidden = true;
   $("qb").hidden = false;
   $("dq").disabled = false;
   $("copyImgBtn").disabled = false;
-  single = { r, canvas, uri, noteVal };
+  single = { r, canvas, uri };
 }
 
-$("a").oninput = $("i").oninput = $("n").oninput = updateSingle;
+$("a").oninput = $("i").oninput = updateSingle;
 
 $("sampleSingleBtn").onclick = () => {
   $("a").value = "203456789012";
   $("i").value = "SBIN0001234";
-  $("n").value = "Demo Verification";
   updateSingle();
 };
 
@@ -318,20 +308,9 @@ $("lookupIfscBtn").onclick = async () => {
   }
 };
 
-$("copyUpiBtn").onclick = async () => {
-  if (!single) return;
-  try {
-    await navigator.clipboard.writeText(single.uri);
-    $("copyUpiBtn").textContent = "Copied!";
-    setTimeout(() => ($("copyUpiBtn").textContent = "Copy"), 1600);
-  } catch {
-    setStatus($("m1"), "Clipboard permission denied", "er");
-  }
-};
-
 $("dq").onclick = () => {
   if (!single) return;
-  pushHistory(single.r.acc, single.r.ifsc, single.noteVal);
+  pushHistory(single.r.acc, single.r.ifsc);
   single.canvas.toBlob((blob) => {
     saveFile(`qr_${single.r.acc}.png`, blob);
   });
