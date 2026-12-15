@@ -506,6 +506,7 @@ input[type="search"]:focus,
 .canvas-frame {
   display: inline-block;
   padding: 12px;
+  margin-bottom: 14px;
   background: #ffffff;
   border-radius: 12px;
   border: 1px solid var(--border);
