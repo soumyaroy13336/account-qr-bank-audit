@@ -92,11 +92,6 @@
             <span class="field-hint">11 characters; 5th character is zero (0)</span>
           </div>
 
-          <div class="form-group">
-            <label for="n">Account Holder / Note (Optional)</label>
-            <input type="text" id="n" autocomplete="off" placeholder="e.g. Rajesh Kumar — Emp #104">
-          </div>
-
           <div id="m1" class="status-box" hidden></div>
           <div id="ifscBranchBox" class="branch-box" hidden></div>
 
@@ -120,14 +115,9 @@
           <div class="qrbox" id="qb" hidden>
             <div class="qr-card-header">
               <span id="qrBankBadge" class="bank-badge">Bank</span>
-              <span id="qrNoteLabel" class="qr-note-label" hidden></span>
             </div>
             <div class="canvas-frame">
               <canvas id="cv"></canvas>
-            </div>
-            <div class="upi-row">
-              <code id="up"></code>
-              <button id="copyUpiBtn" class="btn-ghost btn-xs" type="button" title="Copy UPI URI">Copy</button>
             </div>
             <div class="qr-actions">
               <button class="btn btn-primary" id="dq" type="button" disabled>
