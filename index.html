@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -133,6 +133,23 @@
 
     <!-- TAB 2: BULK UPLOAD -->
     <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div id="bulkLock" class="card lock-card">
+        <div class="lock-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>Bulk Upload is Password Protected</h2>
+        <p class="card-desc">Enter the access password to unlock Bulk Excel, CSV, PDF &amp; Screenshot QR processing.</p>
+        <form id="bulkLockForm" class="lock-form">
+          <div class="pass-row">
+            <input type="password" id="bulkPassInput" placeholder="Enter password" autocomplete="current-password" required>
+            <button type="button" id="toggleBulkPass" class="btn btn-secondary btn-sm">Show</button>
+          </div>
+          <button type="submit" id="unlockBulkBtn" class="btn btn-primary">Unlock Bulk Upload</button>
+        </form>
+        <div id="bulkPassErr" class="status-box er" hidden></div>
+      </div>
+
+      <div id="bulkContent" hidden>
       <div class="card">
         <div class="card-header">
           <div>
@@ -177,6 +194,7 @@
 
         <div class="wrap"><table id="tb"></table></div>
         <p id="bulkTableNote" class="note" style="margin-top:10px" hidden></p>
+      </div>
       </div>
     </section>
 
@@ -260,6 +278,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
