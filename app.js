@@ -90,6 +90,9 @@ function clean(accRaw, ifRaw) {
 }
 
 function qrCanvas(text, scale = 8, margin = 4) {
+  if (typeof qrcode === "undefined") {
+    throw new Error("QR library failed to load. Please check your internet connection or disable ad-blockers for cdnjs.cloudflare.com.");
+  }
   const q = qrcode(0, "M");
   q.addData(text);
   q.make();
