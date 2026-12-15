@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Account QR &amp; Bank Audit Pro</title>
+  <meta name="description" content="Generate UPI verification QR codes for bank accounts, bulk-process Excel/CSV/PDF/screenshots with in-cell QR Excel export, and audit employee master bank sheets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3v1M20 20h1v1"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Account QR &amp; Bank Audit</h1>
+          <p class="subtitle">UPI Account Verification &amp; Master Sheet Auditor</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="privacy-pill" title="All Excel, CSV, PDF &amp; OCR processing runs locally in your browser">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          100% Client-Side
+        </span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="safety-banner" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>
+        <strong>How to verify safely:</strong> Scan the generated QR in any UPI app (GPay, PhonePe, Paytm, BHIM) and stop as soon as the account holder’s registered name appears. <strong>Never enter an amount or your UPI PIN.</strong>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Tool modes">
+      <button id="t1" class="tab-btn on" role="tab" aria-selected="true" aria-controls="p1" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg>
+        <span>Single Account</span>
+      </button>
+      <button id="t2" class="tab-btn" role="tab" aria-selected="false" aria-controls="p2" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>
+        <span>Bulk Upload</span>
+        <span id="badgeBulk" class="tab-badge" hidden>0</span>
+      </button>
+      <button id="t3" class="tab-btn" role="tab" aria-selected="false" aria-controls="p3" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Master Sheet Audit</span>
+        <span id="badgeAudit" class="tab-badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: SINGLE ACCOUNT -->
+    <section id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="single-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Account Details</h2>
+              <p class="card-desc">Enter account number and IFSC to generate an instant UPI verification QR.</p>
+            </div>
+            <button id="sampleSingleBtn" class="btn-ghost btn-sm" type="button">Fill Sample</button>
+          </div>
+
+          <div class="form-group">
+            <label for="a">Account Number <span class="req">*</span></label>
+            <input type="text" id="a" inputmode="numeric" autocomplete="off" placeholder="e.g. 203456789012">
+            <span class="field-hint">9 to 18 digits (spaces/hyphens auto-cleaned)</span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="i">IFSC Code <span class="req">*</span></label>
+              <button id="lookupIfscBtn" class="link-btn" type="button" hidden>Lookup Branch Details</button>
+            </div>
+            <input type="text" id="i" autocomplete="off" maxlength="11" placeholder="e.g. SBIN0001234" style="text-transform:uppercase">
+            <span class="field-hint">11 characters; 5th character is zero (0)</span>
+          </div>
+
+          <div class="form-group">
+            <label for="n">Account Holder / Note (Optional)</label>
+            <input type="text" id="n" autocomplete="off" placeholder="e.g. Rajesh Kumar — Emp #104">
+          </div>
+
+          <div id="m1" class="status-box" hidden></div>
+          <div id="ifscBranchBox" class="branch-box" hidden></div>
+
+          <div id="historyWrap" class="history-wrap" hidden>
+            <div class="history-head">
+              <span>Recent QRs</span>
+              <button id="clearHistoryBtn" class="link-btn" type="button">Clear</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </div>
+
+        <div class="card qr-panel">
+          <div id="qrEmpty" class="qr-empty">
+            <div class="qr-placeholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3v1M20 20h1v1"/></svg>
+            </div>
+            <p>Enter a valid Account Number &amp; IFSC to preview the UPI QR code here.</p>
+          </div>
+
+          <div class="qrbox" id="qb" hidden>
+            <div class="qr-card-header">
+              <span id="qrBankBadge" class="bank-badge">Bank</span>
+              <span id="qrNoteLabel" class="qr-note-label" hidden></span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="cv"></canvas>
+            </div>
+            <div class="upi-row">
+              <code id="up"></code>
+              <button id="copyUpiBtn" class="btn-ghost btn-xs" type="button" title="Copy UPI URI">Copy</button>
+            </div>
+            <div class="qr-actions">
+              <button class="btn btn-primary" id="dq" type="button" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download PNG
+              </button>
+              <button class="btn btn-secondary" id="copyImgBtn" type="button" disabled>Copy Image</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BULK UPLOAD -->
+    <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Bulk Account QR Generator</h2>
+            <p class="card-desc">Upload Excel, CSV, PDF, or a table screenshot to generate QRs and export an Excel with embedded in-cell QR codes.</p>
+          </div>
+        </div>
+
+        <label class="dropzone" id="dzBulk" for="f">
+          <input type="file" id="f" accept=".xlsx,.xls,.csv,.pdf,image/png,image/jpeg,image/webp" hidden>
+          <div class="dropzone-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="dropzone-title">Drop file here or <span class="accent-text">browse</span></div>
+          <div class="dropzone-sub">Supports .xlsx, .xls, .csv, .pdf, or screenshot (.png, .jpg, .webp)</div>
+          <div id="bulkFilePill" class="file-pill" hidden></div>
+        </label>
+
+        <p class="note">Excel/CSV requires <strong>A/c</strong> and <strong>IFSC</strong> columns; all other columns are preserved. PDF text and screenshots (via local browser OCR) are processed entirely on your device.</p>
+        <div id="m2" class="status-box" hidden></div>
+      </div>
+
+      <div class="card" id="rc" hidden>
+        <div id="bulkKpis" class="kpi-grid"></div>
+        <div id="sm" class="status-box" hidden></div>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" id="bulkSearch" class="search-input" placeholder="Search rows (name, A/c, IFSC, bank)...">
+            <div class="filter-pills" id="bulkFilters">
+              <button type="button" class="pill on" data-filter="all">All</button>
+              <button type="button" class="pill" data-filter="ok">Ready</button>
+              <button type="button" class="pill" data-filter="w">Cleaned</button>
+              <button type="button" class="pill" data-filter="e">Errors</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="dx" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Excel (Details + QR)
+          </button>
+        </div>
+
+        <div class="wrap"><table id="tb"></table></div>
+        <p id="bulkTableNote" class="note" style="margin-top:10px" hidden></p>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASTER SHEET AUDIT -->
+    <section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Master Sheet Bank Audit</h2>
+            <p class="card-desc">Audit employee master sheets for missing/invalid accounts, bad IFSCs, bank-vs-IFSC mismatches, and shared account numbers.</p>
+          </div>
+        </div>
+
+        <label class="dropzone" id="dzMaster" for="mf">
+          <input type="file" id="mf" accept=".xlsx,.xls" hidden>
+          <div class="dropzone-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+          </div>
+          <div class="dropzone-title">Drop Master Excel here or <span class="accent-text">browse</span></div>
+          <div class="dropzone-sub">Supports .xlsx and .xls (auto-selects sheet named MASTER if present)</div>
+          <div id="masterFilePill" class="file-pill" hidden></div>
+        </label>
+
+        <p class="note">Expected columns: <strong>SNO, Emp Name, SUPPLIER, A/c no, IFSC, Bank name</strong>. Exports a 4-tab Audit workbook and a full QR Excel for all rows.</p>
+        <div id="m3" class="status-box" hidden></div>
+      </div>
+
+      <div class="card" id="rc3" hidden>
+        <div id="ms" class="kpi-grid"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" id="auditSearch" class="search-input" placeholder="Search SNO, Emp Name, Supplier, A/c, IFSC...">
+            <select id="auditFilter" class="select-input" aria-label="Filter audit rows">
+              <option value="issues">All rows with issues</option>
+              <option value="ser">Serious issues only</option>
+              <option value="mm">Bank vs IFSC mismatch</option>
+              <option value="sh">Shared accounts</option>
+              <option value="bad">Empty / Invalid A/c or IFSC</option>
+              <option value="all">All audited rows</option>
+            </select>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="da" type="button">Download Audit Excel</button>
+            <button class="btn btn-secondary" id="dq3" type="button">Download QR Excel (All Rows)</button>
+          </div>
+        </div>
+
+        <div class="wrap"><table id="mt"></table></div>
+        <p id="auditTableNote" class="note" style="margin-top:10px" hidden></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>All data stays in your browser — nothing is uploaded to any server. Some banks do not support account-number UPI addresses; in that case, verify with a ₹1 test transfer or your bank portal.</p>
+    </footer>
+  </main>
+
+  <!-- QR Zoom Modal -->
+  <div id="qrModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Account QR</h3>
+        <button id="modalClose" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" alt="UPI QR Code">
+        <div id="modalMeta" class="modal-meta"></div>
+        <code id="modalUpi"></code>
+      </div>
+      <div class="modal-foot">
+        <button id="modalDownload" class="btn btn-primary" type="button">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
